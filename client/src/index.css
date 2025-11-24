@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+.chat-scrollbar {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #2b2a2d #1f2937; /* thumb color, track color (Firefox) */
+}
+
+/* Chrome, Edge, Safari */
+.chat-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: #1f2937; /* dark gray track */
+  border-radius: 10px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #2f2e31; /* purple thumb */
+  border-radius: 10px;
+  border: 2px solid #1f2937; /* space around thumb */
+}
