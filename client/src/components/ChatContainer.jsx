@@ -132,7 +132,7 @@ const ChatContainer = ({ selectedUser, showSidebar, setShowSidebar }) => {
 
               {/* Timestamp */}
               <span className="text-[10px] text-gray-400 mt-1">
-                {new Date(m.timestamp || Date.now()).toLocaleTimeString([], {
+                {new Date(m.createdAt || Date.now()).toLocaleDateString([], {
                   hour: "2-digit",
                   minute: "2-digit",
                 })}

@@ -4,6 +4,7 @@ import bigLogo from "../assets/logo_big.svg";
 import axios from "axios"
 import UserContext from '../context/UserContext.jsx';
 import { useNavigate } from 'react-router-dom';
+import toast, { Toaster } from 'react-hot-toast';
 
 const Login = () => {
   const backend_url = import.meta.env.VITE_BACKEND_URL;
@@ -46,31 +47,55 @@ const Login = () => {
       setUserInfo((prev) => ({...prev, password: pass}))
   }
 
-  const register = async () => {
-      const res = await axios.post(`${backend_url}/auth/register`, userInfo);
-      if(res){
-        const userInfo = res.data;
-        localStorage.setItem("token", userInfo.token)
-        localStorage.setItem("userId", userInfo.id)
-        localStorage.setItem("email", userInfo.email)
-        localStorage.setItem("name", userInfo.name)
-        setUser({userId: userInfo.id, email: userInfo.email, name: userInfo.fullName, token: userInfo.token})
-        navigate("/")
-      }
-  }
+  const login_error_notify = () => toast.error('An error occured during login.')
+  const register_error_notify = () => toast.error("An error occured while registering user");
 
-  const login = async () => {
-      const res = await axios.post(`${backend_url}/auth/login`, userInfo);
-       if(res){
-        const userInfo = res.data;
-        localStorage.setItem("token", userInfo.token)
-         localStorage.setItem("userId", userInfo.id)
-         localStorage.setItem("email", userInfo.email)
-         localStorage.setItem("name", userInfo.name)
-        setUser({userId: userInfo.id, email: userInfo.email, name: userInfo.fullName, token: userInfo.token})
-        navigate("/")
-      }
+  const register = async () => {
+  try {
+    const res = await axios.post(`${backend_url}/auth/register`, userInfo);
+
+    const data = res.data;
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("userId", data.id);
+    localStorage.setItem("email", data.email);
+    localStorage.setItem("name", data.name);
+
+    setUser({
+      userId: data.id,
+      email: data.email,
+      name: data.fullName,
+      token: data.token,
+    });
+
+    navigate("/");
+  } catch (err) {
+    register_error_notify();
   }
+};
+
+
+ const login = async () => {
+  try {
+    const res = await axios.post(`${backend_url}/auth/login`, userInfo);
+
+    const data = res.data;
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("userId", data.id);
+    localStorage.setItem("email", data.email);
+    localStorage.setItem("name", data.name);
+
+    setUser({
+      userId: data.id,
+      email: data.email,
+      name: data.fullName,
+      token: data.token,
+    });
+
+    navigate("/");
+  } catch (err) {
+    login_error_notify();
+  }
+};
 
   const handleAuth = (e) => {
     e.preventDefault();
@@ -84,6 +109,7 @@ const Login = () => {
       className="min-h-screen flex items-center justify-center gap-8 sm:justify-evenly max-sm:flex-col bg-cover bg-center backdrop-blur-lg"
       style={{ backgroundImage: `url(${bgImg})` }}
     >
+      <Toaster />
      <div className = "backdrop-blur-2xl w-full h-[100vh] flex gap-5 items-center justify-center">
       <div className = "hidden md:block">
         <img src = {bigLogo} className = "w-60 h-60"/>
