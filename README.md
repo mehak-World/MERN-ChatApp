@@ -49,16 +49,21 @@ cd client
 npm install
 
 ## Set up environment variables .env
-In Client
+- In Client
+  
 VITE_BACKEND_URL 
 
-In Server folder
+- In Server folder
+
 PORT
+
 DB_CONN_STR
+
 JWT_SECRET
 
 ## Start the app
 For Backend - node/nodemon app.js
+
 For frontend - npm run dev
 
 ## How Real-Time Messaging Works
